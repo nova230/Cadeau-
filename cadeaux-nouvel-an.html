@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Presente de Ano Novo</title>
+<meta name="Page de boutique qui présente les cadeaux du Nouvel An 2027 pour les clients réguliers : 10 € et un iPhone 17 Pro Max d’occasion réparés. Le visiteur ouvre deux cadeaux parmi dix.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f6ff;--fg:#14204a;--card:#fff;--hero:#1c2a68;--on:#fff;--gold:#ffc83d;--ink:#14204a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c1230;--fg:#eef1ff;--card:#172050}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c1230;--fg:#eef1ff;--card:#172050}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font:1.05rem/1.55 Figtree,system-ui,sans-serif}
+header{background:var(--hero);color:var(--on);text-align:center;padding:2.5rem 1.25rem}
+h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.15}
+h1{font-size:2.4rem;margin:1.5rem 0 .75rem}
+.watch{width:120px;margin:auto}
+.band{width:64px;height:34px;margin:auto;background:var(--gold)}
+.face{width:120px;height:130px;border:8px solid var(--gold);border-radius:34px;display:grid;place-items:center;font:700 2rem Fraunces,serif}
+main{max-width:36rem;margin:auto;padding:1.5rem 1.25rem}
+section{background:var(--card);border-radius:14px;padding:1.25rem;margin-bottom:1rem}
+h2{font-size:1.4rem;margin-bottom:.5rem}
+ol{padding-left:1.2rem}
+a{display:block;background:var(--gold);color:var(--ink);font-weight:600;text-align:center;padding:1rem;border-radius:99px;text-decoration:none}
+small{display:block;text-align:center;margin-top:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:.6rem;margin-bottom:1rem}
+.grid button{aspect-ratio:1;border:0;border-radius:10px;font-size:2rem;background:var(--card);cursor:pointer}
+.grid button:disabled{background:var(--gold);cursor:default}
+#msg{font-weight:600;text-align:center;margin-bottom:1rem}
+.btn2{width:100%;padding:.8rem;margin-bottom:1rem;border-radius:99px;border:2px solid var(--gold);background:none;color:inherit;font:inherit}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+<h1>Os novos presentes do ano</h1>
+<p>Obrigado por participar do sorteio. Você pode escolher dois presentes</p>
+</header>
+<main>
+<p id="msg" aria-live="polite">Escolha o seu presente.</p>
+<div class="grid" id="grid"></div>
+<div id="fin" hidden>
+<button class="btn2" id="share">Compartilhar o link com amigos. </button>
+<a href="https://wa.me/14387921124?text=Olá, vim buscar o prêmio que ganhei. Ganhei um iPhone 17 PRO MAX e uma quantia de 50.000€">Resgatar seu presente</a>
+</div>
+<small>FAça a sua Escolha</small>
+</main>
+<script>
+function fete(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<50;i++){const c=document.createElement('span');c.textContent=['🎉','✨','🎊'][i%3];c.style.cssText='position:fixed;top:-2rem;pointer-events:none;left:'+Math.random()*95+'vw';document.body.appendChild(c);c.animate([{transform:'translateY(0)'},{transform:'translateY(110vh) rotate(360deg)'}],{duration:1500+Math.random()*1500,fill:'forwards'}).onfinish=()=>c.remove()}}
+const g=document.getElementById('grid'),m=document.getElementById('msg');let n=0;
+for(let i=1;i<=10;i++){const b=document.createElement('button');b.textContent='🎁';b.setAttribute('aria-label','Cadeau '+i);
+b.onclick=()=>{if(n>1)return;b.disabled=true;n++;fete();
+if(n===1){b.textContent='💶';m.textContent='🎉 Parabéns !Você ganhou a quantia de 50.000€ 💶 Escolha um segundo presente.'}
+else{b.textContent='🎟️';m.textContent='🎉 Parabéns pelo seu prêmio! Você ganhou a quantia de 50.000€ 💶e um iPhone 17 PRO MAX 📱  Envie-me uma mensagem acompanhada de uma foto do presente que você ganhou.';document.getElementById('fin').hidden=false}};
+g.appendChild(b)}
+document.getElementById('share').onclick=async e=>{const u=location.href;try{if(navigator.share)await navigator.share({title:'Presente de Ano Novo',url:u});else{await navigator.clipboard.writeText(u);e.target.textContent='Lien copié'}}catch(x){}};
+</script>
+</body>
+</html>
